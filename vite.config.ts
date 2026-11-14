@@ -4,7 +4,6 @@ import { fileURLToPath } from "node:url";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig, type Plugin } from "vite";
-import { registrySchema } from "shadcn/schema";
 import { documentPages, missingDocument } from "./src/lib/document-pages.ts";
 
 import {
@@ -82,14 +81,6 @@ function staticDocuments(): Plugin {
       await writeFile(
         resolve(outputDirectory, "404.html"),
         render(missingDocument),
-      );
-      const registryPath = resolve(outputDirectory, "r/registry.json");
-      const registryIndex = registrySchema.parse(
-        JSON.parse(await readFile(registryPath, "utf8")),
-      );
-      await writeFile(
-        registryPath,
-        `${JSON.stringify({ ...registryIndex, homepage: undefined }, null, 2)}\n`,
       );
     },
   };

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile, readdir } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
+import { registrySchema } from "shadcn/schema";
 import ts from "typescript";
 
 const filesUnder = async (directory) => {
@@ -137,13 +138,15 @@ assert.ok(
   (await readdir("dist")).includes(".nojekyll"),
   "The Pages artifact must disable Jekyll processing.",
 );
-const publishedRegistry = JSON.parse(
-  await readFile("dist/r/registry.json", "utf8"),
+const publishedRegistry = registrySchema.parse(
+  JSON.parse(await readFile("dist/r/registry.json", "utf8")),
 );
+const registryOrigin =
+  process.env.REGISTRY_ORIGIN?.replace(/\/$/, "") || "http://localhost:3000";
 assert.equal(
   publishedRegistry.homepage,
-  undefined,
-  "Published registry metadata must not include a local homepage.",
+  `${registryOrigin}${publicBase}`,
+  "Published registry homepage must match the deployment origin and base path.",
 );
 const assets = await filesUnder("dist/assets");
 assert.ok(
