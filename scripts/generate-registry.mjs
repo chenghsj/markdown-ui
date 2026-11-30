@@ -1,5 +1,6 @@
 import { readFile, readdir, writeFile } from "node:fs/promises";
 import { basename, extname } from "node:path";
+import assert from "node:assert/strict";
 import { registrySchema } from "shadcn/schema";
 
 const origin =
@@ -13,8 +14,11 @@ if (
   throw new Error("BASE_PATH must be an absolute URL pathname.");
 }
 const base = `${rawBase.replace(/\/+$/, "")}/`;
-const url = (name) => `${origin}${base}r/${name}.json`;
 const packageJson = JSON.parse(await readFile("package.json", "utf8"));
+const repository = new URL(packageJson.repository.url).pathname
+  .slice(1)
+  .replace(/\.git$/, "");
+const address = (name) => `${repository}/${name}`;
 const sourcePaths = (await readdir("src/components/ui"))
   .filter((path) => extname(path) === ".tsx")
   .map((path) => `src/components/ui/${path}`)
@@ -79,7 +83,7 @@ for (const path of sourcePaths) {
       .split("-")
       .map((part) => part[0].toUpperCase() + part.slice(1))
       .join(" "),
-    registryDependencies: [...local].sort().map(url),
+    registryDependencies: [...local].sort().map(address),
     dependencies: [...packages].sort(),
     files: [{ path, type: "registry:ui" }],
   });
@@ -105,7 +109,36 @@ const manifest = registrySchema.parse({
   $schema: "https://ui.shadcn.com/schema/registry.json",
   name: "markdown-ui",
   items,
-  homepage: origin + base,
+  homepage: packageJson.homepage,
 });
-await writeFile("registry.json", `${JSON.stringify(manifest, null, 2)}\n`);
-console.log(`Generated ${items.length} registry entries for ${origin}${base}`);
+const source = `${JSON.stringify(manifest, null, 2)}\n`;
+if (process.argv.includes("--check")) {
+  assert.equal(
+    await readFile("registry.json", "utf8"),
+    source,
+    "GitHub registry is stale. Run pnpm registry:build and commit registry.json.",
+  );
+  console.log(`GitHub source registry is up to date: ${items.length} entries.`);
+} else {
+  await writeFile("registry.json", source);
+  const httpManifest = {
+    ...manifest,
+    homepage: origin + base,
+    items: manifest.items.map((item) => ({
+      ...item,
+      ...(item.registryDependencies && {
+        registryDependencies: item.registryDependencies.map((dependency) => {
+          assert.ok(dependency.startsWith(`${repository}/`));
+          return `${origin}${base}r/${dependency.slice(repository.length + 1)}.json`;
+        }),
+      }),
+    })),
+  };
+  await writeFile(
+    "registry.http.json",
+    `${JSON.stringify(registrySchema.parse(httpManifest), null, 2)}\n`,
+  );
+  console.log(
+    `Generated ${items.length} GitHub registry entries and HTTP endpoints for ${origin}${base}`,
+  );
+}

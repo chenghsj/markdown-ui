@@ -37,8 +37,8 @@ export default function InstallationPage() {
         <section id="install" className="docs-section">
           <h2>1. Install the theme once</h2>
           <p>
-            Run the official CLI from your project. This command uses the
-            current registry address.
+            Run the official CLI from your project. It reads the registry and
+            component source directly from the public GitHub repository.
           </p>
           <InstallCommand />
           <p>

@@ -1,0 +1,1109 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "markdown-ui",
+  "homepage": "https://chenghsj.github.io/markdown-ui/",
+  "items": [
+    {
+      "name": "markdown-ui-theme",
+      "title": "Markdown UI theme",
+      "description": "One-time tokens and document defaults for Markdown UI components.",
+      "dependencies": [
+        "@fontsource/ibm-plex-mono@5.3.0",
+        "tw-animate-css@^1.3.6"
+      ],
+      "files": [
+        {
+          "path": "registry/markdown-ui/markdown-ui-theme.css",
+          "type": "registry:file",
+          "target": "~/styles/markdown-ui-theme.css"
+        }
+      ],
+      "type": "registry:style"
+    },
+    {
+      "name": "accordion",
+      "title": "Accordion",
+      "dependencies": [
+        "cn@^0.5.0",
+        "lucide-react@^0.487.0",
+        "radix-ui@^1.8.1"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/ui/accordion.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "alert-dialog",
+      "title": "Alert Dialog",
+      "dependencies": [
+        "cn@^0.5.0",
+        "radix-ui@^1.8.1"
+      ],
+      "registryDependencies": [
+        "chenghsj/markdown-ui/button"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/alert-dialog.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "alert",
+      "title": "Alert",
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "cn@^0.5.0"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/ui/alert.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "aspect-ratio",
+      "title": "Aspect Ratio",
+      "dependencies": [
+        "radix-ui@^1.8.1"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/ui/aspect-ratio.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "attachment",
+      "title": "Attachment",
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "radix-ui@^1.8.1"
+      ],
+      "registryDependencies": [
+        "chenghsj/markdown-ui/button",
+        "chenghsj/markdown-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/attachment.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "avatar",
+      "title": "Avatar",
+      "dependencies": [
+        "cn@^0.5.0",
+        "radix-ui@^1.8.1"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/ui/avatar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "badge",
+      "title": "Badge",
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "cn@^0.5.0",
+        "radix-ui@^1.8.1"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/ui/badge.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "breadcrumb",
+      "title": "Breadcrumb",
+      "dependencies": [
+        "cn@^0.5.0",
+        "lucide-react@^0.487.0",
+        "radix-ui@^1.8.1"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/ui/breadcrumb.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "bubble",
+      "title": "Bubble",
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "radix-ui@^1.8.1"
+      ],
+      "registryDependencies": [
+        "chenghsj/markdown-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/bubble.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "button-group",
+      "title": "Button Group",
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "cn@^0.5.0",
+        "radix-ui@^1.8.1"
+      ],
+      "registryDependencies": [
+        "chenghsj/markdown-ui/separator"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/button-group.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "button",
+      "title": "Button",
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "cn@^0.5.0",
+        "radix-ui@^1.8.1"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/ui/button.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "calendar",
+      "title": "Calendar",
+      "dependencies": [
+        "cn@^0.5.0",
+        "lucide-react@^0.487.0",
+        "react-day-picker@^10.0.2"
+      ],
+      "registryDependencies": [
+        "chenghsj/markdown-ui/button"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/calendar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "card",
+      "title": "Card",
+      "dependencies": [
+        "cn@^0.5.0"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/ui/card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "carousel",
+      "title": "Carousel",
+      "dependencies": [
+        "cn@^0.5.0",
+        "embla-carousel-react@^8.6.0",
+        "lucide-react@^0.487.0"
+      ],
+      "registryDependencies": [
+        "chenghsj/markdown-ui/button"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/carousel.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "chart",
+      "title": "Chart",
+      "dependencies": [
+        "cn@^0.5.0",
+        "recharts@3.8.0"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/ui/chart.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "checkbox",
+      "title": "Checkbox",
+      "dependencies": [
+        "cn@^0.5.0",
+        "lucide-react@^0.487.0",
+        "radix-ui@^1.8.1"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/ui/checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "code-block",
+      "title": "Code Block",
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^0.487.0"
+      ],
+      "registryDependencies": [
+        "chenghsj/markdown-ui/button",
+        "chenghsj/markdown-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/code-block.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "collapsible",
+      "title": "Collapsible",
+      "dependencies": [
+        "radix-ui@^1.8.1"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/ui/collapsible.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "command",
+      "title": "Command",
+      "dependencies": [
+        "cmdk@^1.1.1",
+        "cn@^0.5.0",
+        "lucide-react@^0.487.0"
+      ],
+      "registryDependencies": [
+        "chenghsj/markdown-ui/dialog"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/command.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "context-menu",
+      "title": "Context Menu",
+      "dependencies": [
+        "cn@^0.5.0",
+        "lucide-react@^0.487.0",
+        "radix-ui@^1.8.1"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/ui/context-menu.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "dialog",
+      "title": "Dialog",
+      "dependencies": [
+        "cn@^0.5.0",
+        "lucide-react@^0.487.0",
+        "radix-ui@^1.8.1"
+      ],
+      "registryDependencies": [
+        "chenghsj/markdown-ui/button"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/dialog.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "direction",
+      "title": "Direction",
+      "dependencies": [
+        "radix-ui@^1.8.1"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/ui/direction.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "drawer",
+      "title": "Drawer",
+      "dependencies": [
+        "cn@^0.5.0",
+        "vaul@^1.1.2"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/ui/drawer.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "dropdown-menu",
+      "title": "Dropdown Menu",
+      "dependencies": [
+        "cn@^0.5.0",
+        "lucide-react@^0.487.0",
+        "radix-ui@^1.8.1"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/ui/dropdown-menu.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "empty",
+      "title": "Empty",
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "cn@^0.5.0"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/ui/empty.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "field",
+      "title": "Field",
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "cn@^0.5.0"
+      ],
+      "registryDependencies": [
+        "chenghsj/markdown-ui/label",
+        "chenghsj/markdown-ui/separator"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/field.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "hover-card",
+      "title": "Hover Card",
+      "dependencies": [
+        "cn@^0.5.0",
+        "radix-ui@^1.8.1"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/ui/hover-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "input-group",
+      "title": "Input Group",
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "cn@^0.5.0"
+      ],
+      "registryDependencies": [
+        "chenghsj/markdown-ui/button",
+        "chenghsj/markdown-ui/input",
+        "chenghsj/markdown-ui/textarea"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/input-group.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "input-otp",
+      "title": "Input Otp",
+      "dependencies": [
+        "cn@^0.5.0",
+        "input-otp@^1.5.0",
+        "lucide-react@^0.487.0"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/ui/input-otp.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "input",
+      "title": "Input",
+      "dependencies": [
+        "cn@^0.5.0"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/ui/input.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "item",
+      "title": "Item",
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "cn@^0.5.0",
+        "radix-ui@^1.8.1"
+      ],
+      "registryDependencies": [
+        "chenghsj/markdown-ui/separator"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/item.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "kbd",
+      "title": "Kbd",
+      "dependencies": [
+        "cn@^0.5.0"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/ui/kbd.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "label",
+      "title": "Label",
+      "dependencies": [
+        "cn@^0.5.0",
+        "radix-ui@^1.8.1"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/ui/label.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "marker",
+      "title": "Marker",
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "radix-ui@^1.8.1"
+      ],
+      "registryDependencies": [
+        "chenghsj/markdown-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/marker.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "menubar",
+      "title": "Menubar",
+      "dependencies": [
+        "cn@^0.5.0",
+        "lucide-react@^0.487.0",
+        "radix-ui@^1.8.1"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/ui/menubar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "message-scroller",
+      "title": "Message Scroller",
+      "dependencies": [
+        "@shadcn/react@0.3.1",
+        "lucide-react@^0.487.0"
+      ],
+      "registryDependencies": [
+        "chenghsj/markdown-ui/button",
+        "chenghsj/markdown-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/message-scroller.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "message",
+      "title": "Message",
+      "dependencies": [],
+      "registryDependencies": [
+        "chenghsj/markdown-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/message.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "native-select",
+      "title": "Native Select",
+      "dependencies": [
+        "cn@^0.5.0",
+        "lucide-react@^0.487.0"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/ui/native-select.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "navigation-menu",
+      "title": "Navigation Menu",
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "cn@^0.5.0",
+        "lucide-react@^0.487.0",
+        "radix-ui@^1.8.1"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/ui/navigation-menu.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "pagination",
+      "title": "Pagination",
+      "dependencies": [
+        "cn@^0.5.0",
+        "lucide-react@^0.487.0"
+      ],
+      "registryDependencies": [
+        "chenghsj/markdown-ui/button"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/pagination.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "popover",
+      "title": "Popover",
+      "dependencies": [
+        "cn@^0.5.0",
+        "radix-ui@^1.8.1"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/ui/popover.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "progress",
+      "title": "Progress",
+      "dependencies": [
+        "cn@^0.5.0",
+        "radix-ui@^1.8.1"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/ui/progress.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "questionnaire",
+      "title": "Questionnaire",
+      "dependencies": [
+        "@shadcn/react@0.3.1",
+        "lucide-react@^0.487.0"
+      ],
+      "registryDependencies": [
+        "chenghsj/markdown-ui/button",
+        "chenghsj/markdown-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/questionnaire.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "radio-group",
+      "title": "Radio Group",
+      "dependencies": [
+        "cn@^0.5.0",
+        "lucide-react@^0.487.0",
+        "radix-ui@^1.8.1"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/ui/radio-group.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "resizable",
+      "title": "Resizable",
+      "dependencies": [
+        "cn@^0.5.0",
+        "react-resizable-panels@^4"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/ui/resizable.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "scroll-area",
+      "title": "Scroll Area",
+      "dependencies": [
+        "cn@^0.5.0",
+        "radix-ui@^1.8.1"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/ui/scroll-area.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "select",
+      "title": "Select",
+      "dependencies": [
+        "cn@^0.5.0",
+        "lucide-react@^0.487.0",
+        "radix-ui@^1.8.1"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/ui/select.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "separator",
+      "title": "Separator",
+      "dependencies": [
+        "cn@^0.5.0",
+        "radix-ui@^1.8.1"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/ui/separator.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "sheet",
+      "title": "Sheet",
+      "dependencies": [
+        "cn@^0.5.0",
+        "lucide-react@^0.487.0",
+        "radix-ui@^1.8.1"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/ui/sheet.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "sidebar",
+      "title": "Sidebar",
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "cn@^0.5.0",
+        "lucide-react@^0.487.0",
+        "radix-ui@^1.8.1"
+      ],
+      "registryDependencies": [
+        "chenghsj/markdown-ui/button",
+        "chenghsj/markdown-ui/input",
+        "chenghsj/markdown-ui/separator",
+        "chenghsj/markdown-ui/sheet",
+        "chenghsj/markdown-ui/skeleton",
+        "chenghsj/markdown-ui/tooltip",
+        "chenghsj/markdown-ui/use-mobile"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/sidebar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "skeleton",
+      "title": "Skeleton",
+      "dependencies": [
+        "cn@^0.5.0"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/ui/skeleton.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "slider",
+      "title": "Slider",
+      "dependencies": [
+        "cn@^0.5.0",
+        "radix-ui@^1.8.1"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/ui/slider.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "spinner",
+      "title": "Spinner",
+      "dependencies": [
+        "cn@^0.5.0",
+        "lucide-react@^0.487.0"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/ui/spinner.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "switch",
+      "title": "Switch",
+      "dependencies": [
+        "cn@^0.5.0",
+        "radix-ui@^1.8.1"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/ui/switch.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "table",
+      "title": "Table",
+      "dependencies": [
+        "cn@^0.5.0"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/ui/table.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "tabs",
+      "title": "Tabs",
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "cn@^0.5.0",
+        "radix-ui@^1.8.1"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/ui/tabs.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "textarea",
+      "title": "Textarea",
+      "dependencies": [
+        "cn@^0.5.0"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/ui/textarea.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "toast",
+      "title": "Toast",
+      "dependencies": [
+        "lucide-react@^0.487.0",
+        "sonner@^2.0.8"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/ui/toast.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "toggle-group",
+      "title": "Toggle Group",
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "cn@^0.5.0",
+        "radix-ui@^1.8.1"
+      ],
+      "registryDependencies": [
+        "chenghsj/markdown-ui/toggle"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/toggle-group.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "toggle",
+      "title": "Toggle",
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "cn@^0.5.0",
+        "radix-ui@^1.8.1"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/ui/toggle.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "tooltip",
+      "title": "Tooltip",
+      "dependencies": [
+        "cn@^0.5.0",
+        "radix-ui@^1.8.1"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/ui/tooltip.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "trace",
+      "title": "Trace",
+      "dependencies": [
+        "lucide-react@^0.487.0"
+      ],
+      "registryDependencies": [
+        "chenghsj/markdown-ui/collapsible",
+        "chenghsj/markdown-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/trace.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "utils",
+      "title": "utils",
+      "dependencies": [
+        "clsx@^2.1.1",
+        "tailwind-merge@^3.3.1"
+      ],
+      "files": [
+        {
+          "path": "src/lib/utils.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "type": "registry:lib"
+    },
+    {
+      "name": "use-mobile",
+      "title": "use-mobile",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/hooks/use-mobile.ts",
+          "type": "registry:hook"
+        }
+      ],
+      "type": "registry:hook"
+    }
+  ]
+}

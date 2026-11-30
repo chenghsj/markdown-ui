@@ -3,6 +3,8 @@ dist/
 build/
 coverage/
 public/r/
+registry.json
+registry.http.json
 pnpm-lock.yaml
 .audit/
 work/

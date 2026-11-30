@@ -16,8 +16,8 @@
 # Vite
 /dist/
 
-# Generated registry output (rebuilt by pnpm build)
-/registry.json
+# Generated HTTP registry output (rebuilt by pnpm build)
+/registry.http.json
 /public/r/
 
 # Local audits and implementation snapshots

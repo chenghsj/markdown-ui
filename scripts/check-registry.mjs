@@ -5,6 +5,18 @@ import { registryItemSchema, registrySchema } from "shadcn/schema";
 const manifest = registrySchema.parse(
   JSON.parse(await readFile("registry.json", "utf8")),
 );
+const httpManifest = registrySchema.parse(
+  JSON.parse(await readFile("registry.http.json", "utf8")),
+);
+const packageJson = JSON.parse(await readFile("package.json", "utf8"));
+const repository = new URL(packageJson.repository.url).pathname
+  .slice(1)
+  .replace(/\.git$/, "");
+assert.equal(manifest.homepage, packageJson.homepage);
+assert.deepEqual(
+  httpManifest.items.map((item) => item.name),
+  manifest.items.map((item) => item.name),
+);
 const names = new Set(manifest.items.map((item) => item.name));
 const sources = (await readdir("src/components/ui"))
   .filter((path) => path.endsWith(".tsx"))
@@ -32,6 +44,19 @@ const origin =
   process.env.REGISTRY_ORIGIN?.replace(/\/$/, "") || "http://localhost:3000";
 const base = `${(process.env.BASE_PATH?.trim() || "/").replace(/\/+$/, "")}/`;
 for (const item of manifest.items) {
+  const httpItem = httpManifest.items.find((entry) => entry.name === item.name);
+  assert.ok(httpItem);
+  for (const file of item.files ?? []) {
+    assert.ok(
+      !("content" in file),
+      "GitHub items must reference source files.",
+    );
+    await readFile(file.path, "utf8");
+  }
+  for (const dependency of item.registryDependencies ?? []) {
+    assert.ok(dependency.startsWith(`${repository}/`));
+    assert.ok(names.has(dependency.slice(repository.length + 1)));
+  }
   const built = registryItemSchema.parse(
     JSON.parse(await readFile(`public/r/${item.name}.json`, "utf8")),
   );
@@ -57,7 +82,14 @@ for (const item of manifest.items) {
   }
   assert.deepEqual(
     built.registryDependencies ?? [],
-    item.registryDependencies ?? [],
+    httpItem.registryDependencies ?? [],
+  );
+  assert.deepEqual(
+    built.registryDependencies ?? [],
+    (item.registryDependencies ?? []).map(
+      (dependency) =>
+        `${origin}${base}r/${dependency.slice(repository.length + 1)}.json`,
+    ),
   );
   for (const dependency of built.registryDependencies ?? []) {
     const dependencyName = dependency.match(/\/r\/([^/]+)\.json$/)?.[1];
@@ -87,5 +119,5 @@ assert.deepEqual(
 );
 assert.ok(!endpoints.includes("markdown-ui.json"));
 console.log(
-  `Registry schema, ${sources.length} component sources, dependencies, and endpoints passed.`,
+  `GitHub and HTTP registry schemas, ${sources.length} component sources, dependencies, and endpoints passed.`,
 );

@@ -34,6 +34,8 @@ jobs:
           cache: true
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+      - name: Check GitHub registry source
+        run: pnpm registry:source:check
       - name: Check types
         run: pnpm typecheck
       - name: Lint
