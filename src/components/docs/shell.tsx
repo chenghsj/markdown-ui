@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useLocation } from "react-router-dom";
-import { Menu, Moon, Search, Sun } from "lucide-react";
+import { Github, Menu, Moon, Search, Sun } from "lucide-react";
 import { componentCatalog, componentPath } from "@/lib/catalog";
 import { Button } from "@/components/ui/button";
 import {
@@ -237,6 +237,16 @@ export function DocsShell({ children }: { children: React.ReactNode }) {
           </nav>
           <div className="header-actions">
             <CatalogueSearch />
+            <Button asChild variant="ghost" size="icon">
+              <a
+                href="https://github.com/chenghsj/markdown-ui"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Markdown UI on GitHub"
+              >
+                <Github />
+              </a>
+            </Button>
             <Button
               variant="ghost"
               size="icon"

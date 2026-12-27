@@ -539,7 +539,7 @@ html[data-markdown-ui] .mobile-navigation {
   }
   html[data-markdown-ui]
     .header-inner
-    :is(button[data-size="icon"], .search-trigger) {
+    :is([data-size="icon"], .search-trigger) {
     width: 44px;
     height: 44px;
   }
