@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { InstallCommand } from "@/components/docs/install-command";
 import { componentCatalog, componentPath } from "@/lib/catalog";
 
 export default function ComponentsPage() {
@@ -13,11 +14,20 @@ export default function ComponentsPage() {
         <div className="article-heading">
           <h1>Components</h1>
           <p>
-            Browse all {componentCatalog.length} components in Markdown UI. Each
-            component includes a live preview, installation instructions, and a
-            usage example.
+            Markdown UI is a set of {componentCatalog.length} editable React
+            components that look like plain text. It is built on shadcn/ui,
+            Tailwind CSS v4, and Radix.
           </p>
         </div>
+        <section className="docs-section" aria-labelledby="install">
+          <h2 id="install">Install the theme</h2>
+          <InstallCommand />
+          <p className="section-note">
+            Then import the stylesheet and add the components you need. The{" "}
+            <Link to="/docs/installation">installation guide</Link> has every
+            step.
+          </p>
+        </section>
         <section className="docs-section" aria-labelledby="all-components">
           <h2 id="all-components">All components</h2>
           <ul className="components-grid">
