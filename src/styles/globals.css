@@ -309,22 +309,29 @@
 }
 .code-block {
   position: relative;
+  display: flex;
+  align-items: flex-start;
   margin-block: 18px;
   border: 1px solid var(--border);
   background: var(--markdown-surface);
   min-width: 0;
 }
 .code-block pre {
-  padding: 20px 48px 20px 20px;
+  flex: 1;
+  min-width: 0;
+  padding: 20px 0 20px 20px;
   font-size: var(--markdown-font-ui);
   line-height: 1.75;
   overflow-x: auto;
   tab-size: 2;
 }
+.code-block-wrap pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
 .code-block > button {
-  position: absolute;
-  top: 6px;
-  right: 6px;
+  flex: none;
+  margin: 6px;
   color: var(--muted-foreground) !important;
   background: var(--markdown-surface) !important;
 }
