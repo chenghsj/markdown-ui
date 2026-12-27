@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import { useLocation } from "react-router-dom";
 import { Github, Menu, Moon, Search, Sun } from "lucide-react";
 import { componentCatalog, componentPath } from "@/lib/catalog";
@@ -231,9 +231,9 @@ export function DocsShell({ children }: { children: React.ReactNode }) {
             <span>Markdown UI</span>
           </Link>
           <nav className="header-links" aria-label="Main">
-            <Link to="/docs/installation">Docs</Link>
-            <Link to="/docs/components">Components</Link>
-            <Link to="/docs/themes">Themes</Link>
+            <NavLink to="/docs/installation">Docs</NavLink>
+            <NavLink to="/docs/components">Components</NavLink>
+            <NavLink to="/docs/themes">Themes</NavLink>
           </nav>
           <div className="header-actions">
             <CatalogueSearch />

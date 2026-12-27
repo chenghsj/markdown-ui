@@ -64,10 +64,17 @@
   font-size: var(--markdown-font-ui);
 }
 .header-links a {
+  padding-block: 4px;
+  border-block: 1px solid transparent;
   color: var(--muted-foreground);
 }
 .header-links a:hover {
   color: var(--foreground);
+}
+.header-links a[aria-current] {
+  border-bottom-color: var(--primary);
+  color: var(--foreground);
+  font-weight: 500;
 }
 .header-actions {
   min-width: 0;
