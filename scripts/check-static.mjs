@@ -74,7 +74,7 @@ const deployedAssetPath = (url, sourceFile) => {
 };
 const assertHtmlAssets = async (html, sourceFile) => {
   for (const [, url] of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
-    if (!/\.(?:js|css)$/.test(url)) continue;
+    if (!/\.(?:js|css|svg|png)$/.test(url)) continue;
     assert.ok(
       (await readFile(deployedAssetPath(url, sourceFile))).length > 0,
       `Missing asset ${url} referenced by ${sourceFile}.`,
